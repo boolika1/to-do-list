@@ -1,43 +1,451 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>login</title>
-  <link rel="stylesheet" href="login.css">
+<html lang="ar">
 
-<div id="nav">
-    <div id="logo">
-      <a href="/home.html">
-        <img src="/todolii.png" width="100px">
-      </a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <div id="nav">
+        <div id="logo">
+            <a href="/home.html">
+                <img src="/todolii.png" width="100px">
+            </a>
+        </div>
+        <div id="links">
+            <a href="#about">About</a>
+            <a href="/Sign_up.html">Sign up</a>
+        </div>
     </div>
-    <div id="links">
-      <a href="./about.html">About</a>
-      <a href="/Sign_up.html">Sign up</a>
-    </div>
-  </div>
 </head>
 
 <body>
+    <section>
+        <div style="direction: rtl;">
+            <div class="container">
+                <div class="tasks-box">
+                    <div style="display: flex; justify-content:space-between; align-items: center; ">
+                        <button class="btn" id="sr" style="background-color: rgb(222, 6, 6); color:rgb(255, 255, 255);">
+                            <span class="material-symbols-outlined" style="width: 21px;  margin-top: 2px;">
+                                search
+                            </span>
+                        </button>
+                        <button class="btn" id="filter"
+                            style="background-color: rgb(222, 6, 6); color:rgb(255, 255, 255);">
+                            <span class="material-symbols-outlined" style="width: 21px;  margin-top: 2px;">
+                                sort
+                            </span>
+                        </button>
+                    </div>
 
-  <form action="/home.html">
-    <fieldset>
-      
+                    <div class="" style="width: 100%; text-align: center; background-color: rgba(83, 255, 255, 0.614);">
+                        <h1 style="display: inline;">مهامي</h1>
+                        <button class="btn" id="add"
+                            style="float:right;  margin-top: 4px;  margin-right: 4px;">+</button>
+                    </div>
 
-      <h2>Login</h2>
-      <input required name="Email" type="email" id="email" placeholder="Email">
-      <input autofocus required name="Name" id="name" type="password" placeholder=" Password">
-      
-      <a id="fp" href="#">Did you forget your password?</a>
-      
-      <div class="buttons">
-        <input type="submit" value="Login">
-        <input type="reset" value="reset">
-      </div>
+                    <!--tasks-->
+                    <div id="tasks" style="padding: 20px;">
+                        <!--Task-->
+                        <div id="task">
+                            <div style="width: 70%;margin-right: 4px;">
+                                <h1>boolika</h1>
+                                <div>
+                                    <span>
+                                        10/10/2010
+                                    </span>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content:space-between; align-items: center; width: 20%;">
+                                <button class="btn" id="done"
+                                    style="background-color:rgb(0, 166, 39); color:rgb(255, 255, 255);">
+                                    <span class="material-symbols-outlined" style="width: 21px;  margin-top: 2px;">
+                                        done_all
+                                    </span>
+                                </button>
+                                <button class="btn" id="edit"
+                                    style="background-color:rgb(28, 86, 246); color:rgb(255, 255, 255);">
+                                    <span class="material-symbols-outlined" style="width: 21px;  margin-top: 2px;">
+                                        edit
+                                    </span>
+                                </button>
+                            </div>
 
-    </fieldset>
-  </form>
 
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        
+    <style>
+        /* ===== Page ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #home {
+            min-height: 100vh;
+        }
+
+        body {
+            background-image: url(./888888888888.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: cursive;
+            text-align: center;
+        }
+
+        #nav {
+            background: rgba(255, 255, 255, 0.49);
+            /* خلفية بيضاء شبه شفافة */
+            backdrop-filter: blur(8px);
+            /* تأثير الزجاج */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            /* ظل ناعم يعطي عمقاً */
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            justify-content: flex-end;
+            background-color: rgba(239, 226, 181, 0.502);
+            margin: 5px;
+            display: flex;
+            align-items: center;
+            font-family: cursive;
+        }
+
+        #links a {
+            display: inline-block;
+            height: 100%;
+            color: #ffffff;
+            padding: 20px 10px;
+            text-decoration: none;
+            transition-duration: 300ms;
+        }
+
+        #links {
+            height: 100%;
+            margin-right: 5px;
+            /* padding: 20px 10px; */
+        }
+
+        #logo {
+            padding-top: 10px;
+            padding-left: 5px;
+            position: absolute;
+            left: 5px;
+        }
+
+        div #links a:hover {
+            background-color: #ffffff;
+            color: rgba(234, 220, 176);
+            /* border-radius: 10px; */
+            /* scale: 100%; */
+        }
+
+
+        /* ===== Title ===== */
+        .title {
+            font-family: cursive;
+            color: #f5f5f5;
+            text-shadow: 3px 3.5px 40px black;
+        }
+
+
+        body {
+            font-family: "Rubik", sans-serif;
+            background-image: url(/ترميز/bgf.jpg);
+
+        }
+
+        #task {
+            display: flex;
+            background-color: rgba(152, 152, 152, 0.431);
+            border-bottom: solid black 2px;
+            border-radius: 20px;
+            padding: 4px;
+            transition: box-shadow 0.2s;
+
+        }
+
+        #donee {
+            display: flex;
+            background-color: rgba(0, 254, 21, 0.521);
+            border-bottom: solid black 2px;
+            border-radius: 20px;
+            padding: 4px;
+            transition: box-shadow 0.2s;
+
+        }
+
+        #sr {
+            display: flex;
+            background-color: rgb(220, 254, 0);
+            border-bottom: solid black 2px;
+            border-radius: 20px;
+            padding: 4px;
+            transition: box-shadow 0.2s;
+        }
+
+        .task:hover {
+            box-shadow: 0px 3px 15px rgba(97, 97, 97, 0.77);
+            scale: 102%;
+        }
+
+        .tasks-box {
+            background-color: rgba(254, 171, 171, 0.469);
+            width: 60%;
+            margin: 130px;
+        }
+
+        button {
+            font-size: 20px;
+            border: none;
+        }
+
+        .btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 30%;
+            background-color: rgb(171, 5, 5);
+
+        }
+    </style>
+    <script>
+        let tasks = []
+        function fill() {
+            let i = 0
+            document.getElementById("tasks").innerHTML = ""
+            for (let task of tasks) {
+                document.getElementById("tasks").innerHTML +=
+                    `
+        <div id="${task.srs ? 'sr' : task.isdone ? 'donee' : 'task'}" >
+                    <div style="width: 70%;margin-right: 4px;">
+                        <h1>${task.title}</h1>
+                        <div>
+                            <span>
+                                ${task.date}
+                            </span>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content:space-between; align-items: center; width: 20%;">
+                        <button onclick="del(${i})" class="btn" id="del" style="background-color: rgb(222, 6, 6); color:rgb(255, 255, 255);">
+                            <span class="material-symbols-outlined" style="width: 21px;  margin-top: 2px;">
+                                delete
+                            </span>
+                        </button>
+                        ${task.isdone ? `
+                        <button onclick="done(${i})" class="btn" id="done" style="background-color:rgb(171, 5, 5); color:rgb(255, 255, 255);">
+                            <span class="material-symbols-outlined" style="width: 21px;  margin-top: 2px;">
+                                remove_done
+                            </span>
+                        </button>
+                        `: `
+                        <button onclick="done(${i})" class="btn" id="done" style="background-color:rgb(0, 166, 39); color:rgb(255, 255, 255);">
+                            <span class="material-symbols-outlined" style="width: 21px;  margin-top: 2px;">
+                                done_all
+                            </span>
+                        </button>
+                        `}
+                        <button onclick="edit(${i})" class="btn" id="edit" style="background-color:rgb(28, 86, 246); color:rgb(255, 255, 255);">
+                            <span class="material-symbols-outlined" style="width: 21px;  margin-top: 2px;">
+                            edit
+                        </span>
+                        </button>
+                    </div> 
+        </div>
+    `
+                i++
+            }
+        }
+        function gls() {
+            let gettask = localStorage.getItem("task");
+            if (gettask != null) {
+                tasks = JSON.parse(gettask);
+            }
+        }
+        gls(); fill();
+        document.getElementById("add").addEventListener("click", function () {
+            let now = new Date();
+
+            let date = now.toLocaleDateString("ar-EG");
+            let time = now.toLocaleTimeString("ar-EG");
+            let add = prompt("عايز ايه");
+
+            if (add != null && add.trim() != "") {
+                let obj = {
+                    "title": add,
+                    "date": date + " | " + time,
+                    "isdone": false,
+                    "srs": false,
+                }
+                tasks.push(obj)
+                sls();
+                fill();
+            }
+        })
+
+        function del(i) {
+            let t = tasks[i]
+            let con = confirm("هتمسح-> " + t.title)
+            if (con) {
+                tasks.splice(i, 1)
+                sls()
+                fill()
+            }
+        }
+
+        function edit(i) {
+            let editation = prompt("ايه الجديد");
+            if (editation != null && editation.trim() != "") {
+                tasks[i].title = editation;
+                sls();
+                fill();
+            }
+
+
+        }
+
+        function done(i) {
+            let t = tasks[i]
+            t.isdone = !t.isdone
+            sls()
+            fill()
+        }
+
+        function sls() {
+            let settask = JSON.stringify(tasks)
+            localStorage.setItem("task", settask)
+        }
+
+        document.getElementById("sr").addEventListener("click", function () {
+            let f = prompt("ايه اللي ضاع يعبيط")
+            let r = tasks.find(task => task.title === f)
+            if (r) {
+                r.srs = !r.srs
+                sls()
+                fill()
+            } else {
+                alert("لا ضاعت يقريبي")
+            }
+            setTimeout(function () {
+                r.srs = false;
+                sls();
+                fill();
+            }, 5000);
+        })
+        document.getElementById("filter").addEventListener("click", function () {
+            for (i = 0; i < 100; i++) {
+                let r = tasks[i]
+                if (r.isdone) {
+                    alert(r.title)
+                }
+            }
+            sls()
+            fill()
+
+        })
+
+        const completeSound = new Audio("./انتهاء التاسك.mp3");
+        document.addEventListener("change", function (e) {
+            if (e.target.classList.contains("task-check")) {
+
+                if (e.target.checked) {
+
+                    completeSound.currentTime = 0;
+                    completeSound.play();
+                }
+            }
+        });
+
+
+    </script>
+    </section>
+    <footer class="pages" id="about">
+
+        <div class="foot">
+            <h1>About This Project</h1>
+
+            <p>
+                <strong>TaskFlow</strong> is a simple and efficient To-Do List web application
+                designed to help students manage their daily tasks and stay organized.
+            </p>
+
+            <p>
+                This project was developed by students from the Faculty of Computers and Information
+                as part of a front-end web development course.
+            </p>
+
+            <h2>Our Goal</h2>
+            <ul>
+                Help users organize their daily tasks
+                <hr>
+                Improve productivity and time management
+                <hr>
+                Provide a clean and easy-to-use interface
+            </ul>
+
+            <h2> Features</h2>
+            <ul>
+                Add and delete tasks
+                <hr>
+                Responsive design
+            </ul>
+
+            <h2> Technologies Used</h2>
+            <ul>
+                HTML5
+                <hr>
+                CSS3
+                <hr>
+                JavaScript
+            </ul>
+            <h1>Developed By</h1>
+            A team of students passionate about web development, aiming to build useful and modern applications.<br>
+            <hr>
+            Youssif Ahmed,
+            <hr>
+            Moaz Ashraf,
+            <hr>
+            Abdulrahman Nasser,
+            <hr>
+            Mahmoud Amer Wahballah,
+            <hr>
+            Youssif Ali,
+            <hr>
+            Marina Karam,
+            <hr>
+            Mariam Sayed,
+            <hr>
+            Mariam Ahmed,
+            <hr>
+            Doaa Ramadan
+            <p class="mb-0 small-2x" data-cursor="auto" style="cursor: auto;">© <span id="js-year" data-cursor="auto"
+                    style="cursor: auto;"></span>Todolii 2026</p>
+        </div>
+        <style>
+            .foot {
+                background-image: url(/img.png);
+
+                width: 100%;
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: cover;
+            }
+        </style>
+    </footer>
+
+
+    
 </body>
+
 </html>

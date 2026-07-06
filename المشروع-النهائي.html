@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - Glassmorphism</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <style>
+        /* ===== الإعدادات العامة والتصميم الزجاجي ===== */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1a0b2e 0%, #3b156b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-bg-hover: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(171, 126, 230, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #bfa1e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Rubik", "Noto Naskh Arabic", sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== شريط التنقل (Navbar) ===== */
+        #nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        #logo img {
+            width: 80px;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+        }
+
+        #links a {
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 10px 15px;
+            margin-right: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        #links a:hover {
+            background: var(--glass-bg-hover);
+            color: var(--text-muted);
+        }
+
+        /* ===== الحاوية الرئيسية للمهام ===== */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .tasks-box {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 800px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== رأس قائمة المهام (الأزرار والعنوان) ===== */
+        .box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(171, 126, 230, 0.2);
+        }
+
+        .box-header h1 {
+            font-size: 2rem;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* ===== الأزرار ===== */
+        .btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--glass-bg-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(171, 126, 230, 0.3);
+        }
+
+        .btn-add {
+            background: rgba(171, 126, 230, 0.3);
+            border-color: rgba(171, 126, 230, 0.8);
+        }
+
+        .btn-add:hover {
+            background: rgba(171, 126, 230, 0.5);
+        }
+
+        /* ===== تصميم بطاقة المهمة ===== */
+        #tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .task-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .task-card:hover {
+            background: var(--glass-bg-hover);
+            transform: translateX(-5px);
+        }
+
+        .task-info h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .task-info/li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .task-actions .btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+        }
+
+        /* حالات المهام الخاصة */
+        .task-done {
+            background: rgba(0, 255, 64, 0.05);
+            border-color: rgba(0, 255, 64, 0.3);
+        }
+
+        .task-done .task-info h3 {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .task-highlight {
+            background: rgba(255, 217, 0, 0.15);
+            border-color: rgba(255, 217, 0, 0.6);
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(255, 217, 0, 0.2);
+        }
+
+        /* ألوان أزرار الأفعال داخل المهمة */
+        .btn-del {
+            color: #ff6b6b;
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-del:hover {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .btn-edit {
+            color: #4dabf7;
+            border-color: rgba(77, 171, 247, 0.3);
+        }
+
+        .btn-edit:hover {
+            background: rgba(77, 171, 247, 0.2);
+        }
+
+        .btn-done-action {
+            color: #51cf66;
+            border-color: rgba(81, 207, 102, 0.3);
+        }
+
+        .btn-done-action:hover {
+            background: rgba(81, 207, 102, 0.2);
+        }
+
+        .btn-undo-action {
+            color: #ffd43b;
+            border-color: rgba(255, 212, 59, 0.3);
+        }
+
+        .btn-undo-action:hover {
+            background: rgba(255, 212, 59, 0.2);
+        }
+
+        /* ===== الفوتر (Footer) ===== */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .foot-content {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-muted);
+        }
+
+        .foot-content h1,
+        .foot-content h2 {
+            color: var(--text-main);
+            margin: 20px 0 10px;
+        }
+
+        .foot-content ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .foot-content ul li {
+            background: var(--glass-bg);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(171, 126, 230, 0.2);
+            font-size: 0.9rem;
+        }
+
+        /* متجاوب مع الموبايل */
+        @media (max-width: 600px) {
+            .task-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .task-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body id="home">
+    <nav id="nav">
+        <div id="logo">
+            <a href="#home">
+                <img src="./todolii.png">
+            </a>
+        </div>
+        <div id="links">
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <section class="container">
+        <div class="tasks-box">
+            <div class="box-header">
+                <h1>Tasks</h1>
+                <div class="header-actions">
+                    <button class="btn" id="sr" title="بحث">
+                        <span class="material-symbols-outlined">search
+                        </span>
+                    </button>
+                    <button class="btn" id="filter" title="تصفية المنجز">
+                        <span class="material-symbols-outlined">sort </span>
+                    </button>
+                    <button class="btn btn-add" id="add" title="إضافة مهمة">
+                        <span class="material-symbols-outlined">add </span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="tasks"></div>
+        </div>
+    </section>
+
+    <footer id="about">
+        <div class="foot-content">
+            <h1>About This Project</h1>
+            <p><strong>Todolii</strong> is a simple and efficient To-Do List web application designed to help students
+                manage their daily tasks and stay organized.</p>
+
+            <h2>Our Goal</h2>
+            <ul>
+                <li>Help users organize tasks</li>
+                <li>Improve productivity</li>
+                <li>Clean interface</li>
+            </ul>
+
+            <h2>Technologies Used</h2>
+            <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+            </ul>
+
+            <h2>Developed By</h2>
+            <div class="team-list">
+            <h3>
+                Yousif Ahmed
+            </h3>  
+            </div>
+
+            <p style="margin-top: 30px; font-size: 0.8rem;">© <span id="js-year"></span> Todolli 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        let tasks = [];
+
+        // دالة عرض المهام
+        function fill() {
+            let tasksContainer = document.getElementById("tasks");
+            tasksContainer.innerHTML = "";
+            let i = 0;
+
+            for (let task of tasks) {
+                // تحديد الفئة بناءً على حالة المهمة
+                let cardClass = "task-card";
+                if (task.srs) cardClass += " task-highlight";
+                else if (task.isdone) cardClass += " task-done";
+
+                // بناء زر الإتمام أو التراجع
+                let doneBtnHtml = task.isdone
+                    ? `<button onclick="done(${i})" class="btn btn-undo-action" title="تراجع">/li class="material-symbols-outlined">remove_done</li></button>`
+                    : `<button onclick="done(${i})" class="btn btn-done-action" title="إتمام">/li class="material-symbols-outlined">done_all</li></button>`;
+
+                tasksContainer.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="task-info">
+                            <h3>${task.title}</h3>
+                            /li>${task.date}</li>
+                        </div>
+                        <div class="task-actions">
+                            ${doneBtnHtml}
+                            <button onclick="edit(${i})" class="btn btn-edit" title="تعديل">/li class="material-symbols-outlined">edit</li></button>
+                            <button onclick="del(${i})" class="btn btn-del" title="حذف">/li class="material-symbols-outlined">delete</li></button>
+                        </div>
+                    </div>
+                `;
+                i++;
+            }
+        }
+
+        // جلب البيانات من LocalStorage
+        function gls() {
+            let gettask = localStorage.getItem("task");
+            if (gettask != null) {
+                tasks = JSON.parse(gettask);
+            }
+        }
+
+        // حفظ البيانات في LocalStorage
+        function sls() {
+            let settask = JSON.stringify(tasks);
+            localStorage.setItem("task", settask);
+        }
+
+        // تهيئة التطبيق
+        gls();
+        fill();
+
+        // إضافة مهمة
+        document.getElementById("add").addEventListener("click", function () {
+            let now = new Date();
+            let date = now.toLocaleDateString("ar-EG");
+            let time = now.toLocaleTimeString("ar-EG");
+            let add = prompt("أدخل تفاصيل المهمة الجديدة:");
+
+            if (add != null && add.trim() != "") {
+                let obj = {
+                    "title": add,
+                    "date": date + " | " + time,
+                    "isdone": false,
+                    "srs": false,
+                };
+                tasks.push(obj);
+                sls();
+                fill();
+            }
+        });
+
+        // حذف مهمة
+        function del(i) {
+            let t = tasks[i];
+            let con = confirm("هل أنت متأكد من حذف المهمة: " + t.title + "؟");
+            if (con) {
+                tasks.splice(i, 1);
+                sls();
+                fill();
+            }
+        }
+
+        // تعديل مهمة
+        function edit(i) {
+            let editation = prompt("أدخل التعديل الجديد:", tasks[i].title);
+            if (editation != null && editation.trim() != "") {
+                tasks[i].title = editation;
+                sls();
+                fill();
+            }
+        }
+
+        // إتمام مهمة
+        function done(i) {
+            let t = tasks[i];
+            t.isdone = !t.isdone;
+            sls();
+            fill();
+
+            // تشغيل صوت عند الإنجاز
+            if (t.isdone) {
+                const completeSound = new Audio("./انتهاء التاسك.mp3");
+                completeSound.currentTime = 0;
+                // completeSound.play(); // تم إيقافها برمجياً لتجنب خطأ المتصفح إذا لم يوجد الملف، أزل الـ // لتفعيلها
+            }
+        }
+
+        // البحث
+        document.getElementById("sr").addEventListener("click", function () {
+            let f = prompt("ابحث عن مهمة بالاسم:");
+            let r = tasks.find(task => task.title === f);
+            if (r) {
+                r.srs = !r.srs;
+                sls();
+                fill();
+
+                // إزالة التحديد بعد 5 ثواني
+                setTimeout(function () {
+                    r.srs = false;
+                    sls();
+                    fill();
+                }, 1000);
+            } else {
+                alert("لم يتم العثور على المهمة!");
+            }
+        });
+
+        // التصفية (Filter)
+        document.getElementById("filter").addEventListener("click", function () {
+            let completedTasks = tasks.filter(task => task.isdone);
+            if (completedTasks.length > 0) {
+                let msg = "المهام المنجزة:\n" + completedTasks.map(t => "- " + t.title).join("\n");
+                alert(msg);
+            } else {
+                alert("لا توجد مهام منجزة بعد.");
+            }
+        });
+    </script>
+</body>
+
+</html>

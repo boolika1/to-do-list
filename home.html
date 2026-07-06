@@ -4,45 +4,210 @@
 <head>
   <meta charset="UTF-8">
   <title>Todolii</title>
-  <link rel="stylesheet" href="./Home.css">
-
 </head>
 
 <body>
-  <div id="nav">
-    <div id="logo">
-      <a href="/home.html">
-        <img src="/todolii.png" width="100px">
-      </a>
-    </div>
-    <div id="links">
 
-      <a href="./about.html">About</a>
-      <a href="login.html">Login</a>
-      <a href="/Sign_up.html">Sign up</a>
-    </div>
-  </div>
-  <main>
-    <h1 class="title">To-Do List</h1>
+<style>
+      /* ===== Inputs ===== */
+      input,
+      button {
+        padding: 10px;
+        font-size: 16px;
+        margin-top: 10px;
+        font-family: cursive;
+      }
 
-    <!-- هنا بس ضفت classes عشان اعدل عليهم  -->
-    <input class="input-label" type="text" id="taskInput" placeholder="Enter your task">
+      .input-label {
+        width: 50%;
+        padding: 12px 15px;
 
-    <button class="add-button" id="addTaskBtn">Add</button>
+        border: none;
+        outline: none;
+
+        border-radius: 3px;
+        background-color: #ffffffcc;
+
+        font-size: 16px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+        text-decoration: #333;
+        margin-top: 10px;
+      }
+
+      .input-label:focus {
+        background-color: #fff;
+        box-shadow: 0 0 0 2px #4CAF50, 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Add button */
+      .add-button {
+        background-color: rgba(3, 89, 12, 0.668);
+        color: white;
+        border: 1.5px solid rgb(84, 84, 48);
+        border-radius: 3px;
+        cursor: pointer;
+      }
+
+      /* ===== List ===== */
+      ul {
+      justify-content: center;
+        padding: 0;
+        width: 35%;
+      
+      }
+
+      /* ===== Task ===== */
+      li {
+        background-color: #ffffffcc;
+        margin: 10px 0;
+        padding: 10px 12px;
+        border-radius: 5px;
+
+        display: flex;
+        align-items: center;
+
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        gap: 10px;
+      }
+
+      /* ===== Checkbox ===== */
+      li input[type="checkbox"] {
+        cursor: pointer;
+        transform: scale(1.2);
+      }
+
+      /* ===== Task text ===== */
+      li span {
+        flex: 1;
+        text-align: left;
+        color: #333;
+        word-break: break-word;
+      }
+
+      /* ===== Remove button (right side) ===== */
+      .remove {
+        margin-left: auto;
+
+        background-color: #444;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        padding: 6px 10px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .remove:hover {
+        background-color: black;
+      }
+
+      /* Completed task */
+      .completed {
+        text-decoration: line-through;
+        color: gray;
+        opacity: 0.7;
+      }
+
+      /* Delete all */
+      .delete-button {
+        background-color: rgb(137, 9, 9);
+        border: none;
+        color: white;
+        border-radius: 3px;
+        display: none;
+        margin: 20px auto;
+      }
+    </style>
+    <script>
+      //Getting DOM elements
+      const taskInput = document.getElementById('taskInput');
+      const addTaskBtn = document.getElementById('addTaskBtn');
+      const taskList = document.getElementById('taskList');
+      const deleteAllBtn = document.getElementById('deleteAllBtn');
+      const editBtn = document.getElementById('editBtn');
+
+
+      // Add task function
+      function addTask() {
+        const taskValue = taskInput.value.trim();
+        if (taskValue === '') return;
+
+        // Create li
+        const taskElement = document.createElement('li');
+
+        // ===== Checkbox =====
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+
+        // ===== Task text =====
+        const taskText = document.createElement('span');
+        taskText.innerText = taskValue;
+
+        // Checkbox event (strikethrough)
+        checkbox.addEventListener('change', function () {
+          taskText.classList.toggle('completed');
+          checkbox.classList.add('task-check');
+
+        });
+
+        // ===== edit button =====
+        const editBtn = document.createElement('button');
+        editBtn.innerText = 'Edit';
+        editBtn.className = 'edit';
+
+        editBtn.addEventListener('click', function () {
+          editBtn = (taskElement);
+          taskValue = taskInput.value.trim();
+
+
+        });
+
+        // ===== IMPORTANT ORDER =====
+        taskElement.appendChild(checkbox);
+        taskElement.appendChild(taskText);
+        taskElement.appendChild(editBtn);
+
+        taskList.appendChild(taskElement);
+
+        // show delete all button
+        deleteAllBtn.style.display = 'block';
+
+        // clear input
+        taskInput.value = '';
+      }
+
+
+      // Delete all tasks
+      function deleteAllTasks() {
+        if (confirm('Are you sure you want to delete all tasks?')) {
+          taskList.innerHTML = '';
+          deleteAllBtn.style.display = 'none';
+        }
+      }
+
+
+      // Events
+      addTaskBtn.addEventListener('click', addTask);
+
+      taskInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          addTask();
+        }
+      });
+
+      deleteAllBtn.addEventListener('click', deleteAllTasks);
 
 
 
-    <ul id="taskList">
-      <!-- Tasks will be added here -->
-    </ul>
-  </main>
 
-  <!-- Button to delete all tasks  -->
-  <button class="delete-button" id="deleteAllBtn">Delete All</button>
 
-  <script src="./Home.js"></script>
+    </script>
+
+  </section>
+
+  
+
 </body>
-
-
 
 </html>
